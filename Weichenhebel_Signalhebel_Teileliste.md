@@ -73,7 +73,7 @@ Files are named `Signalhebel_<name>_<number>`, each as `.scad` and `.stl`, scale
 
 | Part number | Part | Sheet | File | Reviewed |
 |---|---|---|---|---|
-| 2200011 | Seilscheibe (Tarcza linkowa) – reconstruction, see remark below | 220211 (missing) | `Signalhebel_Seilscheibe_2200011` | **yes** (2026-12-21) |
+| 2200011 | Seilscheibe (Tarcza linkowa) – see remark below | 220211 (missing); Blatt 192, part 95 | `Signalhebel_Seilscheibe_2200011` | **yes** (2026-12-30, after the update to Blatt 192; see review comment below) |
 | 2200011_Anschlagstueck | Anschlagstück für Einsteller-Signalhebel – optional part A'' on the Seilscheibe | Bild 37 (book) | `Signalhebel_Anschlagstueck_2200011_Anschlagstueck` | no |
 | 2200071 | Schieberantriebshebel (Dźwigienka napędu suwaka) – without the welded-in pin 2200061 | 220221 | `Signalhebel_Schieberantriebshebel_2200071` | **yes** (2026-12-16) |
 | 2200081 | Ring (Pierścień) | 220221 | `Signalhebel_Ring_2200081` | **yes** (2026-12-16) |
@@ -83,12 +83,21 @@ Files are named `Signalhebel_<name>_<number>`, each as `.scad` and `.stl`, scale
 | 2200181 | Stellhebel (Trzon) – counterpart of 2260101, includes the Buchse 2200251 | 220241 | `Signalhebel_Stellhebel_2200181` | **yes** (2026-12-15) |
 | 2200261 | Bock (Koziołek dźwigni) – counterpart of 2260161 | 220251 | `Signalhebel_Bock_2200261` | **yes** (2026-12-15) |
 
-Remark on the Seilscheibe 2200011: its part drawing (sheet 220211) is missing from the album. The model is a
-reconstruction from the book figure "Bild 36. Seilscheibe des Signalhebels" (scan `Signalscheibe.tif`), the assembly
-drawing 2201, sheet 220021 and measurements taken on an original disc. The part number may also be 2200021.
+Remark on the Seilscheibe 2200011: its Polish part drawing (sheet 220211) is missing from the album. The model was
+first reconstructed from the book figure "Bild 36. Seilscheibe des Signalhebels" (scan `Signalscheibe.tif`), the
+assembly drawing 2201, sheet 220021 and measurements taken on an original disc. Since 2026-12-30 it follows the
+original part drawing, Blatt 192 "Gußteile zu den Signalhebeln nach Blatt 190 u. 194", part 95 (1911, reprint 1936;
+scan `scan_aselmeyer_2026-12-29-20-04-41_Seilscheibe_Blatt192.jpeg`). The part number may also be 2200021.
 
-Review note on the Seilscheibe 2200011: still to be determined – the distance from the ring face to the disc
-face (back face of the ring to the back face of the web): 12 mm, or 14 mm as modelled now, or something in between.
+Review note on the Seilscheibe 2200011: the distance from the ring face to the disc face (back face of the ring
+to the back face of the web) is settled by Blatt 192: 13 mm (22 track depth + 8 web + 13 = 43), modelled so since
+2026-12-30. Blatt 192 also shows a machined facing 1 mm high on the back of the web, which makes it 12 mm there;
+that facing is not modelled.
+
+Review comment on the Seilscheibe 2200011 (2026-12-30): "Die Scheibe (Blatt 192) wurde angepaßt, so daß das
+Anschlagstück (Buddenberg) paßt; allerdings sollen die beiden Anschläge 29mm von der Mittellinie sein und beim
+Anschlagstück sind es derzeit 31mm. Weiterhin ist unklar, wann die 4 kleinen Löcher am Rand tatsächlich vorhanden
+sind und wie tief sie sind."
 
 The Anschlagstück has no part number in the sources; "2200011_Anschlagstueck" is the number chosen for it here.
 

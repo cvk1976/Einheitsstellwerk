@@ -30,11 +30,11 @@ show_on_disc = false;          // true: place the part on the rope disc (needs t
 
 l_total  = 57;                 // dim  total length
 w_block  = 36.5;               // dim  36.5 h9: length of the block
-h_total  = 53;                 // dim  total height in the main view
-a_slope  = 20;                 // slope of the chord of the block's top edge (scaled: 18.4 ... 20.5)
 t_block  = 15;                 // dim  radial thickness of the block
 t_strip  = 3;                  // dim  the plate reaches this much beyond the block
-r_out    = 150;                // top edge of the block = outer radius of the disc's back ring
+r_out    = 150;                // top edge of the block = outer radius of the disc's back ring (the ring that carries K)
+s_holes  = 20;                 // Blatt 192: the holes 6 and 7 of the disc lie 20 beside the centre line of the lever ...
+r_hole1  = 103;                // ... and 103 / 123 from the axis of the disc
 x_holes  = l_total - 48;       // dim  48 +-0.2 from the right end: 9
 y_hole1  = 9;                  // dim
 d_holes  = 20;                 // dim  hole distance
@@ -46,14 +46,14 @@ h_block  = 15;                 // dim
 xl   = l_total - w_block;                            // 20.5  left edge of the block
 r_in = r_out - t_block;                              // 135   lower edge of the block
 r_pl = r_in - t_strip;                               // 132   lower edge of plate and upper edge of pad
-p_tl = [xl, h_total];                                // top edge of the block, on r_out
-p_tr = [l_total, h_total - w_block * tan(a_slope)];
-// centre of the arcs (= axis of the disc) in the coordinates of the part: [-12.12, -93.41]
-c_arc = (p_tl + p_tr) / 2
-      + sqrt(r_out * r_out - pow(norm(p_tr - p_tl) / 2, 2)) * [-sin(a_slope), -cos(a_slope)];
+// Centre of the three arcs = axis of the disc (centre of the hub bore) when the part is mounted
+// with its holes on the holes 6 and 7: the long edges of the part are parallel to the centre
+// line of the lever, so the axis lies 20 to the left of the holes and 103 below the lower hole.
+c_arc = [x_holes - s_holes, y_hole1 - r_hole1];      // [-11, -94]
 function y_arc(r, x) = c_arc[1] + sqrt(r * r - pow(x - c_arc[0], 2));
-p_tip = [l_total, y_arc(r_pl, l_total)];             // the tip                     (y = 19.05)
-h_pad_l = y_arc(r_pl, 0);                            // height of the pad at its left edge: 38.0 (scan 37.5 ... 38)
+p_tip = [l_total, y_arc(r_pl, l_total)];             // the tip                     (y = 19.1)
+h_pad_l = y_arc(r_pl, 0);                            // height of the pad at its left edge: 37.5 (scan 37.5 ... 38)
+h_total = y_arc(r_out, xl);                          // total height in the main view: 52.7 (dim in Bild 37: 53)
 
 module disc_at_c(r) { translate(c_arc) circle(r = r, $fn = 720); }
 module pad_2d() {              // upper edge: one arc r_pl from the left edge to the tip
@@ -93,15 +93,18 @@ module anschlagstueck() {
 }
 
 // ---- position on the rope disc 2200011 --------------------------------
-// In the plane: the two holes on the holes 6 and 7 of the disc; the block then lies on the
-// back ring (R135 ... R150) of the disc, within 0.3 mm.
-// Along the axis: as the counterpart of K the block must stand out of the BACK of the disc
-// like K (K: z = -14.5 ... 0), i.e. block z = -15 ... 0, plate z = 0 ... 5, pad z = 5 ... 12,
-// pad towards the web.  The plate lies in the recess of the disc's back ring (36.5 wide,
-// 5 deep).  The web of the disc is modelled 14 below the back face, so 2 mm remain between
-// pad and web (open point).
-a_on_disc = 38.865;
-t_on_disc = [-49.078, 80.051];
+// The disc is now modelled after its original drawing (Blatt 192, part 95).  In the plane the
+// part is placed with its two holes on the holes 6 and 7 of the disc, which lie 20 beside the
+// centre line of the lever, 103 and 123 from the axis; the long edges of the part are then
+// parallel to that centre line (128 degrees).
+// Along the axis: as the counterpart of K the block stands out of the BACK of the disc like K,
+// i.e. block z = -15 ... 0, plate z = 0 ... 5 (in the 5 deep recess of the back ring),
+// pad z = 5 ... 12, pad towards the web (web at 13; Blatt 192 shows a 1 mm facing there).
+// The recess in the disc model is fitted to this part: both its ends are parallel to the ends
+// of the plate, with 0.5 play on each side (Blatt 192 itself draws the recess differently:
+// near end 29 beside the lever centre line, far end radial).
+a_on_disc = 38;
+t_on_disc = [-49.204, 80.845];
 z_on_disc = 0;                 // back face of the disc's ring
 module on_disc() { translate([t_on_disc[0], t_on_disc[1], z_on_disc]) rotate(a_on_disc) children(); }
 
